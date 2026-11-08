@@ -33,5 +33,8 @@ Keep homepage prose aligned with the manuscript. Do not add checkpoint,
 recording-protocol, or interpretive descriptions. Source evidence and technical
 metadata belong in repository manifests, not in the public page body.
 
+The spring logo is an editable vector in `assets/logo.svg`, used beside the title
+and as the favicon.
+
 Editable files: index.html, styles.css and app.js.
 Verification is recorded in verification.json; asset hashes in asset-manifest.json.

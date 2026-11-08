@@ -163,5 +163,40 @@
       }
     ],
     "desktop_table_screenshot_visually_checked": true
+  },
+  "homepage_logo_20261108": {
+    "asset": "assets/logo.svg",
+    "type": "Editable vector paths, transparent background",
+    "reference": "User-provided spring image; redrawn as SVG",
+    "embedded_raster_or_external_resources": false,
+    "text_and_paper_content_unchanged": true,
+    "used_as_favicon": true,
+    "browser_checks": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "logoLoaded": true,
+        "logoHeight": 42.5,
+        "title": "InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction",
+        "favicon": "assets/logo.svg"
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "logoLoaded": true,
+        "logoHeight": 31.25,
+        "title": "InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction",
+        "favicon": "assets/logo.svg"
+      },
+      {
+        "width": 360,
+        "overflow": false,
+        "logoLoaded": true,
+        "logoHeight": 31.25,
+        "title": "InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction",
+        "favicon": "assets/logo.svg"
+      }
+    ],
+    "desktop_mobile_and_logo_previews_visually_checked": true
   }
 }

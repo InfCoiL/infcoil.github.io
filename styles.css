@@ -82,6 +82,17 @@ pre:focus-visible,
   color: #111111;
 }
 
+.title-brand {
+  white-space: nowrap;
+}
+
+.project-logo {
+  width: auto;
+  height: 1.25em;
+  margin-right: 0.24em;
+  vertical-align: -0.22em;
+}
+
 .author-list {
   margin: 0 0 8px;
   font-size: 1.0625rem;

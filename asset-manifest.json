@@ -8,8 +8,8 @@
     "sha256": "0f46b4435382f2c51a650219d97bca5b11c99d5f4676cfce463e91b7aaae5d01"
   },
   "README.md": {
-    "bytes": 1978,
-    "sha256": "34463a45f0775a41bbb82cbb35018e51fd64bfa3d0b8d079cdc7b1667ab081fa"
+    "bytes": 2081,
+    "sha256": "d28af761a1353cfa35057c04a710f06f4b935a0d3f0c10c1dd2e95818f686afd"
   },
   "app.js": {
     "bytes": 2533,
@@ -260,8 +260,8 @@
     "sha256": "62aab1520756e1b197f99facd2823e2fa06807eb69ce2d0638e72cc1e77b1af3"
   },
   "index.html": {
-    "bytes": 10248,
-    "sha256": "5c612d88ebd104ee0689be11a54a630687a1f97540a71c17a68c6911767317cb"
+    "bytes": 10448,
+    "sha256": "7699ca48be83451adc827bc3c24f3d007bfedbdb95931eb20972931bf4596493"
   },
   "playground.css": {
     "bytes": 3561,
@@ -280,8 +280,8 @@
     "sha256": "d121f7e69651b96b8002758d06abe6deee8e6719918e5f7807ce05a1def6fb7d"
   },
   "styles.css": {
-    "bytes": 10385,
-    "sha256": "2440332cb97505deacfddffd5e542fd35ce44327627598a067234a17bc6355ae"
+    "bytes": 10529,
+    "sha256": "5db3cceef0e7faee07e6f3162db5bbdd95093e755bc86085e255853e0399a759"
   },
   "vendor/mujoco/LICENSE": {
     "bytes": 11358,
@@ -320,11 +320,15 @@
     "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c"
   },
   "verification.json": {
-    "bytes": 5704,
-    "sha256": "a9d888bac56fe41faba029f0fee9e96da5167b09f2ae6a3c909bb3df1152d724"
+    "bytes": 6966,
+    "sha256": "5e484a1e4aa8a0eae746fe0f74851f25c81df123b366ec0dbaf4cf7d09db1699"
   },
   "content-provenance.json": {
     "bytes": 10238,
     "sha256": "8faec86ace7d6b9970c04ce21f38e6654ae95803194c9e252aa630d57f45da7e"
+  },
+  "assets/logo.svg": {
+    "bytes": 741,
+    "sha256": "0a1cc7b39ea9a22f39d0a2aebe7893a889c5c3cb49aef9ed49a21cadc163036a"
   }
 }

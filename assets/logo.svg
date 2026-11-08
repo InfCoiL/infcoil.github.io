@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 188" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">InfCoiL spring logo</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M136 14 20 46M140 46 20 78M140 78 20 110M140 110 20 142M140 142 24 174" stroke="#111111" stroke-width="18"/>
+    <path d="M136 14 20 46M140 46 20 78M140 78 20 110M140 110 20 142M140 142 24 174" stroke="#8e8e8e" stroke-width="10"/>
+    <path d="M20 46H140M20 78H140M20 110H140M20 142H140" stroke="#111111" stroke-width="18"/>
+    <path d="M20 46H140M20 78H140M20 110H140M20 142H140" stroke="#d4d4d4" stroke-width="10"/>
+    <path d="m132 15 4-1M24 174l4-1" stroke="#d4d4d4" stroke-width="10"/>
+  </g>
+</svg>
