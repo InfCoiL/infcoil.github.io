@@ -6,13 +6,13 @@
   <title>InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction</title>
   <meta
     name="description"
-    content="InfCoiL couples an autoregressive flow-matching kinematic planner with a physical whole-body controller via Semantic Flow Policy Optimization (SFPO) and alternating closed-loop co-training."
+    content="We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning."
   />
   <link rel="canonical" href="https://infcoil.github.io/" />
   <meta property="og:title" content="InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction" />
   <meta
     property="og:description"
-    content="Closed-loop physics-based humanoid-object interaction via Semantic Flow Policy Optimization (SFPO) and alternating C-P-C co-training."
+    content="We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://infcoil.github.io/" />
@@ -22,9 +22,6 @@
 </head>
 <body>
   <main class="page">
-    <!-- =====================================================================
-         HEADER: TITLE, AUTHORS, AFFILIATIONS, ACTION BUTTONS
-         ===================================================================== -->
     <header class="paper-header">
       <h1 class="paper-title">
         InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction
@@ -49,348 +46,138 @@
       </p>
 
       <nav class="paper-links" aria-label="Paper resources">
-        <a href="assets/paper.pdf?v=e179eef" class="header-btn" target="_blank" rel="noopener">Paper (PDF)</a>
+        <a href="assets/paper.pdf?v=946bb8b" class="header-btn" target="_blank" rel="noopener">Paper (PDF)</a>
         <button type="button" class="header-btn" disabled aria-disabled="true">Code release pending</button>
         <a href="#citation" class="header-btn">BibTeX</a>
       </nav>
     </header>
 
-    <!-- =====================================================================
-         PRIMARY QUALITATIVE VIDEOS: LONG-HORIZON TRANSPORT (S=2, C45K)
-         ===================================================================== -->
-    <section class="section" id="qualitative-transport" aria-label="Long-horizon transport examples">
-      <div class="video-pair">
-        <figure class="video-item">
-          <video
-            class="video-player"
-            controls
-            playsinline
-            preload="none"
-            poster="assets/v2/s2-long-table-poster.jpg"
-          >
-            <source src="assets/v2/s2-long-table.mp4?v=rings3" type="video/mp4" />
+ <section aria-label="Long-horizon transport examples" class="section" id="qualitative-transport">
+<div class="video-pair">
+<figure class="video-item">
+<video class="video-player" controls="" playsinline="" poster="assets/v2/s2-long-table-poster.jpg" preload="none">
+<source src="assets/v2/s2-long-table.mp4?v=rings3" type="video/mp4"/>
             Your browser does not support HTML5 video.
           </video>
-          <figcaption class="video-label">
-            <strong>Table transport</strong>
-          </figcaption>
-        </figure>
-
-        <figure class="video-item">
-          <video
-            class="video-player"
-            controls
-            playsinline
-            preload="none"
-            poster="assets/v2/s2-long-tripod-poster.jpg"
-          >
-            <source src="assets/v2/s2-long-tripod.mp4?v=rings3" type="video/mp4" />
+<figcaption class="video-label">
+<strong>Table</strong>
+</figcaption>
+</figure>
+<figure class="video-item">
+<video class="video-player" controls="" playsinline="" poster="assets/v2/s2-long-tripod-poster.jpg" preload="none">
+<source src="assets/v2/s2-long-tripod.mp4?v=rings3" type="video/mp4"/>
             Your browser does not support HTML5 video.
           </video>
-          <figcaption class="video-label">
-            <strong>Tripod transport</strong>
-          </figcaption>
-        </figure>
-      </div>
+<figcaption class="video-label">
+<strong>Tripod</strong>
+</figcaption>
+</figure>
+</div>
 
-      <p class="section-note">
-        Selected qualitative clips with the S=2 planner and C45k controller. Distances denote pelvis displacement; recordings stop at stable goal arrival and use 5-frame display smoothing. Goal rings turn from red to green on arrival, with a brief ring pulse after stable arrival.
-      </p>
 
-      <details class="inline-details">
-        <summary>Recording &amp; stopping protocol</summary>
-        <p>
-          These clips are qualitative examples separate from the paper&rsquo;s Table 1 benchmark (table transport covers 3.7 m pelvis displacement in 10.8 s; tripod transport covers 3.2 m in 7.2 s). Recording stops once pelvis and object goal errors both stay below 0.3 m and object speed remains below 0.2 m/s for 10 consecutive frames. Five-frame display smoothing is applied for presentation only. The rendered videos hold the final recorded pose for an additional 1.5 s to emphasize the goal rings. No policy inference runs in the browser.
-        </p>
-      </details>
+</section>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-heading">
+      <h2 class="section-heading" id="abstract-heading">Abstract</h2>
+      <p class="body-copy">Text- and goal-conditioned human-object interaction (HOI) provides an intuitive interface for specifying high-level intents in physics-based character animation. Mapping such intents to physically plausible, contact-rich behaviors naturally calls for a generative planner and a physics-based controller, yet existing planner-controller systems either execute plans open-loop or close the loop while keeping the planner fixed, so execution feedback never reshapes what is planned. We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning. InfCoiL couples a morphology-aware flow-matching planner with a unified multi-morphology controller through a shared morphology interface in an autoregressive plan-and-execute loop, and alternately fine-tunes both components with reinforcement learning from the same physical rollouts. To optimize the flow-matching planner online, we introduce Semantic Flow Policy Optimization (SFPO), which stochasticizes selected denoising transitions with channel-wise semantic covariance over heterogeneous HOI features and assigns group-relative, sequence-level rewards from complete closed-loop executions. On held-out OMOMO sequences, InfCoiL outperforms open-loop hierarchical baselines in goal-reaching task success and physical tracking accuracy. Project page: <a href="https://infcoil.github.io/">https://infcoil.github.io/</a>.</p>
     </section>
 
-    <!-- =====================================================================
-         METHOD OVERVIEW & FRAMEWORK FIGURE
-         ===================================================================== -->
     <section class="section" id="method" aria-labelledby="method-heading">
-      <h2 class="section-heading" id="method-heading">Method Overview</h2>
-      <p class="body-copy">
-        InfCoiL connects a morphology-aware flow-matching planner with a unified physics-based controller. Given text and spatial goals, the planner generates short interaction trajectories; the controller executes them, and the next plan is conditioned on the realized physical state. Semantic Flow Policy Optimization (SFPO) fine-tunes the planner using selected stochastic denoising transitions, channel-wise semantic covariance, and group-relative rewards from complete closed-loop executions. Alternating controller and planner updates (C&rarr;P&rarr;C) adapts both components using physical rollout feedback. This combines generative interaction planning with a controller trained across humanoid morphologies.
-      </p>
-
+      <h2 class="section-heading" id="method-heading">Methodology</h2>
       <figure class="framework-figure">
         <a href="assets/framework.png" target="_blank" rel="noopener" class="figure-link">
-          <img
-            src="assets/framework.png"
-            alt="InfCoiL closed-loop receding-horizon architecture, Semantic Flow Policy Optimization (SFPO), and alternating C-P-C training pipeline"
-            width="7211"
-            height="3693"
-            loading="lazy"
-          />
+          <img src="assets/framework.png" alt="Overview of InfCoiL." width="7211" height="3693" loading="lazy" />
         </a>
-        <figcaption class="figure-caption">
-          <strong>Figure 1.</strong> InfCoiL&rsquo;s closed-loop planner&ndash;controller architecture, coordinated learning schedule, Semantic Flow Policy Optimization (SFPO), and interaction rewards. (<a href="assets/framework.png" target="_blank" rel="noopener">Open full-resolution image</a>)
-        </figcaption>
+        <figcaption class="figure-caption"><strong>Figure 1.</strong> Overview of InfCoiL. (a) Closed-loop framework: the flow-matching planner generates an <i>N</i><sub>f</sub>-frame reference window, the controller executes its first <i>N</i><sub>r</sub> frames in Isaac Gym, and the realized human, object, and contact states are fed back for receding-horizon replanning. (b) Coordinated learning: controller (PPO) and planner (SFPO) training alternate to narrow the gap between planner-generated references and what the controller can execute. (c) SFPO: for each task condition, a group of plans is sampled with semantic noise injected during denoising and executed in closed loop. Their sequence rewards are normalized within the group into relative advantages that update the planner. (d) Reward design: the controller is trained on stepwise transition and task rewards, and each plan is scored by the time-averaged sequence reward. The interaction term is used only in open-loop controller training.</figcaption>
       </figure>
     </section>
 
-    <!-- =====================================================================
-         QUANTITATIVE EVALUATION (TABLE 1)
-         ===================================================================== -->
-    <section class="section" id="results" aria-labelledby="results-heading">
-      <h2 class="section-heading" id="results-heading">Quantitative Evaluation (Table 1)</h2>
-      <p class="section-note">
-        Evaluation on the re-split OMOMO test set. Each sequence is evaluated three times and metrics are averaged. Arrows indicate whether higher (&uarr;) or lower (&darr;) values are better; bold numbers mark the best result in each column.
-      </p>
+ <section aria-labelledby="results-heading" class="section" id="results">
+<h2 class="section-heading" id="results-heading">Table 1</h2>
 
-      <div class="table-scroll" role="region" aria-labelledby="results-heading" tabindex="0">
-        <table class="results-table">
-          <thead>
-            <tr>
-              <th scope="col">Method</th>
-              <th scope="col" class="num">SR@0.3 (%)&nbsp;&uarr;</th>
-              <th scope="col" class="num">Humanoid Tracking (cm)&nbsp;&darr;</th>
-              <th scope="col" class="num">Object Tracking (cm)&nbsp;&darr;</th>
-              <th scope="col" class="num">Pelvis Goal (cm)&nbsp;&darr;</th>
-              <th scope="col" class="num">Object Goal (cm)&nbsp;&darr;</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">InterMimic student (open-loop)</th>
-              <td class="num">24.62</td>
-              <td class="num">9.23</td>
-              <td class="num">16.89</td>
-              <td class="num">90.39</td>
-              <td class="num">111.89</td>
-            </tr>
-            <tr>
-              <th scope="row">SimGenHOI* (open-loop + SFT)</th>
-              <td class="num">52.14</td>
-              <td class="num">9.69</td>
-              <td class="num">18.00</td>
-              <td class="num">50.12</td>
-              <td class="num">68.15</td>
-            </tr>
-            <tr class="row-group-start">
-              <th scope="row">InfCoiL open-loop</th>
-              <td class="num">49.23</td>
-              <td class="num">9.40</td>
-              <td class="num">18.08</td>
-              <td class="num">57.15</td>
-              <td class="num">75.51</td>
-            </tr>
-            <tr>
-              <th scope="row">Closed-loop, no fine-tuning</th>
-              <td class="num">56.09</td>
-              <td class="num"><strong>7.25</strong></td>
-              <td class="num">16.10</td>
-              <td class="num">46.89</td>
-              <td class="num">69.83</td>
-            </tr>
-            <tr>
-              <th scope="row">Planner-only fine-tuning</th>
-              <td class="num">56.98</td>
-              <td class="num">7.75</td>
-              <td class="num">16.36</td>
-              <td class="num">47.02</td>
-              <td class="num">70.60</td>
-            </tr>
-            <tr>
-              <th scope="row">Controller-only fine-tuning</th>
-              <td class="num">73.37</td>
-              <td class="num">8.44</td>
-              <td class="num">14.67</td>
-              <td class="num">35.72</td>
-              <td class="num">49.45</td>
-            </tr>
-            <tr class="row-group-start">
-              <th scope="row">InfCoiL C&rarr;P</th>
-              <td class="num">77.24</td>
-              <td class="num">8.90</td>
-              <td class="num">14.76</td>
-              <td class="num">32.90</td>
-              <td class="num">45.37</td>
-            </tr>
-            <tr class="row-ours">
-              <th scope="row"><strong>InfCoiL C&rarr;P&rarr;C</strong></th>
-              <td class="num"><strong>81.19</strong></td>
-              <td class="num">8.87</td>
-              <td class="num"><strong>14.21</strong></td>
-              <td class="num"><strong>31.31</strong></td>
-              <td class="num"><strong>41.51</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+<div aria-labelledby="results-heading" class="table-scroll" role="region" tabindex="0">
+<table class="results-table">
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th class="num" scope="col">SR@0.3↑</th>
+<th class="num" scope="col"><i>E</i><sub>h</sub>↓</th>
+<th class="num" scope="col"><i>E</i><sub>o</sub>↓</th>
+<th class="num" scope="col">Pelvis Goal↓</th>
+<th class="num" scope="col">Object Goal↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">InterMimic student (open-loop)</th>
+<td class="num">24.62</td>
+<td class="num">9.23</td>
+<td class="num">16.89</td>
+<td class="num">90.39</td>
+<td class="num">111.89</td>
+</tr>
+<tr>
+<th scope="row">SimGenHOI* (open-loop + SFT)</th>
+<td class="num">52.14</td>
+<td class="num">9.69</td>
+<td class="num">18.00</td>
+<td class="num">50.12</td>
+<td class="num">68.15</td>
+</tr>
+<tr class="row-group-start">
+<th scope="row">InfCoiL open-loop</th>
+<td class="num">49.23</td>
+<td class="num">9.40</td>
+<td class="num">18.08</td>
+<td class="num">57.15</td>
+<td class="num">75.51</td>
+</tr>
+<tr>
+<th scope="row">InfCoiL w/o FT P &amp; C</th>
+<td class="num">56.09</td>
+<td class="num"><strong>7.25</strong></td>
+<td class="num">16.10</td>
+<td class="num">46.89</td>
+<td class="num">69.83</td>
+</tr>
+<tr>
+<th scope="row">InfCoiL w/o FT C</th>
+<td class="num">56.98</td>
+<td class="num">7.75</td>
+<td class="num">16.36</td>
+<td class="num">47.02</td>
+<td class="num">70.60</td>
+</tr>
+<tr>
+<th scope="row">InfCoiL w/o FT P</th>
+<td class="num">73.37</td>
+<td class="num">8.44</td>
+<td class="num">14.67</td>
+<td class="num">35.72</td>
+<td class="num">49.45</td>
+</tr>
+<tr class="row-group-start">
+<th scope="row">InfCoiL (C→P)</th>
+<td class="num">77.24</td>
+<td class="num">8.90</td>
+<td class="num">14.76</td>
+<td class="num">32.90</td>
+<td class="num">45.37</td>
+</tr>
+<tr class="row-ours">
+<th scope="row">InfCoiL (C→P→C)</th>
+<td class="num"><strong>81.19</strong></td>
+<td class="num">8.87</td>
+<td class="num"><strong>14.21</strong></td>
+<td class="num"><strong>31.31</strong></td>
+<td class="num"><strong>41.51</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
 
-      <p class="table-footnote">
-        *SimGenHOI is our open-loop baseline with SFT cascade controller training. In the ablation rows, <em>Controller-only fine-tuning</em> trains the controller for 10k iterations (73.37% SR@0.3), whereas <em>InfCoiL C&rarr;P&rarr;C</em> uses 10k controller iterations, 500 planner iterations, and 4k further controller iterations (81.19% SR@0.3). A reference run with 14k controller iterations and no planner updates reaches 71.99% SR@0.3; the coordinated schedule additionally includes 500 planner iterations.
-      </p>
-    </section>
+</section>
 
-    <!-- =====================================================================
-         SECONDARY DISCLOSURES: BASELINE COMPARISON & EXTRA DEMOS (CLOSED)
-         ===================================================================== -->
-    <section class="section" id="additional-media" aria-labelledby="additional-heading">
-      <h2 class="section-heading" id="additional-heading">Additional Qualitative Comparisons &amp; Rollouts</h2>
-
-      <!-- Disclosure 1: Synchronized Monitor Baseline Comparison (Closed by default) -->
-      <details class="section-details" id="baseline-comparison-details">
-        <summary>Baseline comparison on Monitor (InfCoiL vs. SFT cascade / InterMimic student)</summary>
-        <div class="details-body">
-          <p class="section-note">
-            Earlier qualitative monitor rollouts synchronized by elapsed seconds (0.00 s to 13.30 s). These historical recordings are separate from the final C&rarr;P&rarr;C benchmark. They use different random seeds across methods and differ in duration: the baseline clips end at 2.83 s (SFT cascade) and 3.00 s (InterMimic student) and hold their final frame while InfCoiL completes the transport.
-          </p>
-
-          <div class="sync-toolbar" role="group" aria-label="Synchronized comparison controls">
-            <div class="sync-buttons">
-              <button type="button" class="plain-btn" id="sync-play-btn" aria-pressed="false">
-                <span id="sync-play-label">Play both</span>
-              </button>
-              <button type="button" class="plain-btn" id="sync-restart-btn">Restart</button>
-            </div>
-
-            <div class="sync-seek">
-              <label for="sync-scrubber" class="sr-only">Elapsed time (seconds)</label>
-              <input
-                type="range"
-                id="sync-scrubber"
-                min="0"
-                max="13.30"
-                step="0.03"
-                value="0"
-                aria-label="Synchronized elapsed time in seconds"
-              />
-              <span class="sync-clock" aria-live="off">
-                <span id="sync-current-time">0.00s</span> / <span id="sync-total-time">13.30s</span>
-              </span>
-            </div>
-
-            <div class="baseline-switch" role="group" aria-label="Select baseline video">
-              <span class="switch-label">Baseline:</span>
-              <button
-                type="button"
-                class="plain-btn baseline-tab is-active"
-                data-baseline="sft"
-                aria-pressed="true"
-              >
-                SFT cascade (2.83 s)
-              </button>
-              <button
-                type="button"
-                class="plain-btn baseline-tab"
-                data-baseline="student"
-                aria-pressed="false"
-              >
-                InterMimic student (3.00 s)
-              </button>
-            </div>
-          </div>
-
-          <div class="video-pair">
-            <figure class="video-item">
-              <video
-                id="comp-video-ours"
-                class="video-player"
-                controls
-                playsinline
-                muted
-                preload="metadata"
-                poster="assets/v2/monitor-ours-poster.jpg"
-              >
-                <source src="assets/v2/monitor-ours.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="video-label">
-                <strong>InfCoiL (earlier checkpoint)</strong>
-              </figcaption>
-            </figure>
-
-            <figure class="video-item">
-              <div class="video-stage">
-                <video
-                  id="comp-video-baseline"
-                  class="video-player"
-                  controls
-                  playsinline
-                  muted
-                  preload="metadata"
-                  poster="assets/v2/monitor-sft-poster.jpg"
-                >
-                  <source id="comp-source-baseline" src="assets/v2/monitor-sft.mp4" type="video/mp4" />
-                </video>
-                <div class="video-ended-note" id="baseline-ended-badge" role="status" aria-live="polite" hidden>
-                  <span id="baseline-ended-text">Baseline recording ended at 2.83 s (holding final frame)</span>
-                </div>
-              </div>
-              <figcaption class="video-label">
-                <strong id="baseline-pill-label">SFT Cascade Baseline</strong>
-              </figcaption>
-              <p class="video-subnote" id="baseline-pane-caption">
-                Open-loop SFT cascade rollout ends at 2.83 s (85 frames at 30 fps) in this recorded example.
-              </p>
-            </figure>
-          </div>
-        </div>
-      </details>
-
-      <!-- Disclosure 2: Additional Object Rollouts (Closed by default) -->
-      <details class="section-details" id="extra-demos-details">
-        <summary>Additional object rollouts (Monitor, Floor lamp, Wood chair)</summary>
-        <div class="details-body">
-          <p class="section-note">
-            Earlier qualitative InfCoiL rollouts across three household objects: monitor (13.3 s), floor lamp (6.7 s), and wood chair (12.8 s).
-          </p>
-
-          <div class="video-grid-3">
-            <figure class="video-item">
-              <video
-                class="video-player"
-                controls
-                playsinline
-                preload="none"
-                poster="assets/v2/monitor-ours-poster.jpg"
-              >
-                <source src="assets/v2/monitor-ours.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="video-label">
-                <strong>Monitor</strong>
-              </figcaption>
-            </figure>
-
-            <figure class="video-item">
-              <video
-                class="video-player"
-                controls
-                playsinline
-                preload="none"
-                poster="assets/v2/floorlamp-ours-poster.jpg"
-              >
-                <source src="assets/v2/floorlamp-ours.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="video-label">
-                <strong>Floor lamp</strong>
-              </figcaption>
-            </figure>
-
-            <figure class="video-item">
-              <video
-                class="video-player"
-                controls
-                playsinline
-                preload="none"
-                poster="assets/v2/woodchair-ours-poster.jpg"
-              >
-                <source src="assets/v2/woodchair-ours.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="video-label">
-                <strong>Wood chair</strong>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- =====================================================================
-         CITATION
-         ===================================================================== -->
     <section class="section" id="citation" aria-labelledby="citation-heading">
       <div class="citation-header">
         <h2 class="section-heading" id="citation-heading">BibTeX</h2>
@@ -415,6 +202,6 @@
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=paper-946bb8b"></script>
 </body>
 </html>

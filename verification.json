@@ -5,89 +5,52 @@
     "table_values": 40,
     "exact_match": true,
     "authors_preserved": true,
-    "assets_unchanged": true,
-    "relative_links_resolve": true
+    "media_bytes_unchanged": true,
+    "relative_links_resolve": true,
+    "abstract_verbatim": true,
+    "figure1_caption_verbatim": true,
+    "table_method_names_verbatim": true
   },
   "browser": {
     "checks": [
       {
-        "width": 1440,
+        "desktopWidth": 1440,
+        "abstractVerbatim": true,
+        "figureCaptionVerbatim": true,
+        "tableValuesMatched": 40,
+        "tableMethodsMatched": 8,
+        "removedSectionsAbsent": true,
+        "videoCount": 2,
+        "overflow": false
+      },
+      {
+        "bibtexClipboardMatches": true
+      },
+      {
+        "twoPrimaryVideosDecodeAndAdvance": true
+      },
+      {
+        "mobileWidth": 390,
         "overflow": false,
-        "bg": "rgb(255, 255, 255)",
-        "h1": 1,
-        "frames": 0,
-        "open": 0,
-        "playing": 0,
-        "tableWidth": 880,
-        "tableScroll": 880
+        "tableScrollable": true
       },
       {
-        "width": 1024,
+        "mobileWidth": 360,
         "overflow": false,
-        "bg": "rgb(255, 255, 255)",
-        "h1": 1,
-        "frames": 0,
-        "open": 0,
-        "playing": 0,
-        "tableWidth": 880,
-        "tableScroll": 880
+        "tableScrollable": true
       },
       {
-        "width": 768,
-        "overflow": false,
-        "bg": "rgb(255, 255, 255)",
-        "h1": 1,
-        "frames": 0,
-        "open": 0,
-        "playing": 0,
-        "tableWidth": 728,
-        "tableScroll": 728
-      },
-      {
-        "width": 390,
-        "overflow": false,
-        "bg": "rgb(255, 255, 255)",
-        "h1": 1,
-        "frames": 0,
-        "open": 0,
-        "playing": 0,
-        "tableWidth": 358,
-        "tableScroll": 665
-      },
-      {
-        "width": 360,
-        "overflow": false,
-        "bg": "rgb(255, 255, 255)",
-        "h1": 1,
-        "frames": 0,
-        "open": 0,
-        "playing": 0,
-        "tableWidth": 328,
-        "tableScroll": 665
-      },
-      {
-        "comparisonSeekFreezeSwitchSync": true,
-        "collapsePauses": true,
-        "citationCopies": true
-      },
-      {
-        "noJavaScriptContent": true
-      },
-      {
-        "viewerWidth": 1100,
-        "rawSmoothedReplay": true,
-        "physicsAdvances": true
-      },
-      {
-        "viewerWidth": 390,
-        "rawSmoothedReplay": true,
-        "physicsAdvances": true
+        "noJavaScriptContentVisible": true
       }
     ],
-    "errors": []
+    "errors": [],
+    "screenshots": [
+      "homepage-desktop.png",
+      "homepage-mobile.png"
+    ]
   },
-  "scientific_text": "SFPO terminology, phase lengths, table protocol and historical clip labels checked against supplied manuscript and media manifest",
-  "media": "Existing assets unchanged; no new policy training or video generation in this revision",
+  "scientific_text": "Abstract, Figure 1 caption, Table 1 method labels and values copied from neurips_2026.tex at 946bb8b; no additional research prose.",
+  "media": "Only the existing table and tripod videos remain on the homepage; video and framework image bytes unchanged.",
   "primary_video_playback": {
     "preload": "none",
     "bothVideosPlay": true
@@ -148,5 +111,27 @@
     "method_name_case_protected": true,
     "copy_source_matches_displayed_entry": true,
     "paper_metadata_checked_at": "6a5ebad"
+  },
+  "homepage_paper_only_20261108": {
+    "paper_commit": "946bb8bc0b9da4731edcabc9821747f39b2e92fe",
+    "content_provenance": "content-provenance.json",
+    "removed": [
+      "Additional Qualitative Comparisons & Rollouts",
+      "Paraphrased Method Overview",
+      "Video recording and stopping protocol",
+      "S=2/C45k/smoothing/timing details",
+      "Table introduction and interpretive footnote"
+    ],
+    "abstract_separate_section": true,
+    "table_surrounding_descriptions_removed": true,
+    "paper_pdf": {
+      "paper_commit": "946bb8bc0b9da4731edcabc9821747f39b2e92fe",
+      "pages": 35,
+      "sha256": "a7d65efc74dc4674a85047ae9455fe8d7e3933a93020ff5e2353ec42e18fb0fe",
+      "bytes": 23866363,
+      "build_exit": 0,
+      "errors_or_undefined": []
+    },
+    "browser_errors": []
   }
 }
