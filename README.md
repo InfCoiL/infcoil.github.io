@@ -24,8 +24,9 @@ The former viewer URL redirects to the project page. No build tools or external 
 
 Research prose comes from `neurips_2026.tex` at paper commit `946bb8b`.
 `content-provenance.json` records the exact source abstract, Figure 1 caption,
-Table 1 row labels and all 40 numerical values. Only TeX styling and mathematical
-markup are converted for HTML. The figure PNG is byte-identical to a render of
+Table 1 introduction, caption, row labels and all 40 numerical values. TeX styling
+and mathematical markup are converted for HTML; the abstract’s trailing
+project-page self-reference is omitted on the homepage. The figure PNG is byte-identical to a render of
 `Figure/md4_cropped.pdf` at that commit.
 
 Keep homepage prose aligned with the manuscript. Do not add checkpoint,

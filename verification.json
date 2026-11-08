@@ -7,9 +7,10 @@
     "authors_preserved": true,
     "media_bytes_unchanged": true,
     "relative_links_resolve": true,
-    "abstract_verbatim": true,
     "figure1_caption_verbatim": true,
-    "table_method_names_verbatim": true
+    "table_method_names_verbatim": true,
+    "abstract_matches_source_except_self_link": true,
+    "table1_introduction_and_caption_verbatim": true
   },
   "browser": {
     "checks": [
@@ -47,9 +48,10 @@
     "screenshots": [
       "homepage-desktop.png",
       "homepage-mobile.png"
-    ]
+    ],
+    "historical_note": "Browser checks below were performed before the Table 1 introduction and abstract self-link correction."
   },
-  "scientific_text": "Abstract, Figure 1 caption, Table 1 method labels and values copied from neurips_2026.tex at 946bb8b; no additional research prose.",
+  "scientific_text": "Abstract, Figure 1 caption, Table 1 introduction, caption, method labels and values copied from neurips_2026.tex at 946bb8b; abstract project-page self-reference omitted.",
   "media": "Only the existing table and tripod videos remain on the homepage; video and framework image bytes unchanged.",
   "primary_video_playback": {
     "preload": "none",
@@ -133,5 +135,33 @@
       "errors_or_undefined": []
     },
     "browser_errors": []
+  },
+  "homepage_context_correction_20261108": {
+    "paper_commit": "946bb8bc0b9da4731edcabc9821747f39b2e92fe",
+    "abstract_self_link_removed": true,
+    "table_introduction_source": "Baselines and variants, first sentence",
+    "table_caption_verbatim": true,
+    "existing_table_values_unchanged": 40,
+    "head_method_bibtex_and_videos_unchanged": true,
+    "validation": "Parsed HTML and compared edited text with manuscript source; prior browser checks retained as historical.",
+    "browser_checks": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "abstractSelfLinks": 0,
+        "introVisible": true,
+        "captionVisible": true,
+        "tableCells": 40
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "abstractSelfLinks": 0,
+        "introVisible": true,
+        "captionVisible": true,
+        "tableCells": 40
+      }
+    ],
+    "desktop_table_screenshot_visually_checked": true
   }
 }

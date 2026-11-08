@@ -79,7 +79,7 @@
 
     <section class="section" id="abstract" aria-labelledby="abstract-heading">
       <h2 class="section-heading" id="abstract-heading">Abstract</h2>
-      <p class="body-copy">Text- and goal-conditioned human-object interaction (HOI) provides an intuitive interface for specifying high-level intents in physics-based character animation. Mapping such intents to physically plausible, contact-rich behaviors naturally calls for a generative planner and a physics-based controller, yet existing planner-controller systems either execute plans open-loop or close the loop while keeping the planner fixed, so execution feedback never reshapes what is planned. We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning. InfCoiL couples a morphology-aware flow-matching planner with a unified multi-morphology controller through a shared morphology interface in an autoregressive plan-and-execute loop, and alternately fine-tunes both components with reinforcement learning from the same physical rollouts. To optimize the flow-matching planner online, we introduce Semantic Flow Policy Optimization (SFPO), which stochasticizes selected denoising transitions with channel-wise semantic covariance over heterogeneous HOI features and assigns group-relative, sequence-level rewards from complete closed-loop executions. On held-out OMOMO sequences, InfCoiL outperforms open-loop hierarchical baselines in goal-reaching task success and physical tracking accuracy. Project page: <a href="https://infcoil.github.io/">https://infcoil.github.io/</a>.</p>
+      <p class="body-copy">Text- and goal-conditioned human-object interaction (HOI) provides an intuitive interface for specifying high-level intents in physics-based character animation. Mapping such intents to physically plausible, contact-rich behaviors naturally calls for a generative planner and a physics-based controller, yet existing planner-controller systems either execute plans open-loop or close the loop while keeping the planner fixed, so execution feedback never reshapes what is planned. We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning. InfCoiL couples a morphology-aware flow-matching planner with a unified multi-morphology controller through a shared morphology interface in an autoregressive plan-and-execute loop, and alternately fine-tunes both components with reinforcement learning from the same physical rollouts. To optimize the flow-matching planner online, we introduce Semantic Flow Policy Optimization (SFPO), which stochasticizes selected denoising transitions with channel-wise semantic covariance over heterogeneous HOI features and assigns group-relative, sequence-level rewards from complete closed-loop executions. On held-out OMOMO sequences, InfCoiL outperforms open-loop hierarchical baselines in goal-reaching task success and physical tracking accuracy.</p>
     </section>
 
     <section class="section" id="method" aria-labelledby="method-heading">
@@ -93,10 +93,12 @@
     </section>
 
  <section aria-labelledby="results-heading" class="section" id="results">
-<h2 class="section-heading" id="results-heading">Table 1</h2>
+<h2 class="section-heading" id="results-heading">Results and Analysis</h2>
+<p class="body-copy">We compare InfCoiL with two open-loop baselines and four internal variants.</p>
+<p class="figure-caption" id="results-caption"><strong>Table 1.</strong> Task-oriented evaluation on the re-split OMOMO test set. Each sequence is evaluated three times and metrics are averaged. C and P denote controller (PPO) and planner (SFPO) fine-tuning phases: InfCoiL (C→P) uses 10k controller iterations followed by 500 planner iterations, and InfCoiL (C→P→C) adds 4k further controller iterations.</p>
 
 <div aria-labelledby="results-heading" class="table-scroll" role="region" tabindex="0">
-<table class="results-table">
+<table class="results-table" aria-describedby="results-caption">
 <thead>
 <tr>
 <th scope="col">Method</th>
