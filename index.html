@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction</title>
+  <meta
+    name="description"
+    content="We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning."
+  />
+  <link rel="canonical" href="https://infcoil.github.io/" />
+  <meta property="og:title" content="InfCoiL: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction" />
+  <meta
+    property="og:description"
+    content="We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://infcoil.github.io/" />
+  <meta property="og:image" content="https://infcoil.github.io/assets/framework.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="paper-header">
+      <h1 class="paper-title">
+        <span class="title-brand"><img class="project-logo" src="assets/logo.svg" width="160" height="188" alt="" aria-hidden="true" />InfCoiL:</span> Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction
+      </h1>
+
+      <p class="author-list" aria-label="Authors">
+        <span class="author">Yude Zou<sup>1,2,*</sup></span>,
+        <span class="author">Yifei Yao<sup>2,*</sup></span>,
+        <span class="author">Yiwei Hao<sup>1,*</sup></span>,
+        <span class="author">Hanqing Wang<sup>2</sup></span>,
+        <span class="author">Xing Gao<sup>2,&dagger;</sup></span>
+      </p>
+
+      <p class="affiliation-list" aria-label="Affiliations">
+        <span><sup>1</sup>Shanghai Jiao Tong University</span>
+        <span><sup>2</sup>Shanghai Artificial Intelligence Laboratory</span>
+      </p>
+
+      <p class="author-notes">
+        <span><sup>*</sup>Equal contribution</span>
+        <span><sup>&dagger;</sup>Corresponding author</span>
+      </p>
+
+      <nav class="paper-links" aria-label="Paper resources">
+        <a href="assets/paper.pdf?v=946bb8b" class="header-btn" target="_blank" rel="noopener">Paper (PDF)</a>
+        <button type="button" class="header-btn" disabled aria-disabled="true">Code release pending</button>
+        <a href="#citation" class="header-btn">BibTeX</a>
+      </nav>
+    </header>
+
+ <section aria-label="Long-horizon transport examples" class="section" id="qualitative-transport">
+<div class="video-pair">
+<figure class="video-item">
+<video class="video-player" controls="" playsinline="" poster="assets/v2/s2-long-table-poster.jpg" preload="none">
+<source src="assets/v2/s2-long-table.mp4?v=rings3" type="video/mp4"/>
+            Your browser does not support HTML5 video.
+          </video>
+<figcaption class="video-label">
+<strong>Table</strong>
+</figcaption>
+</figure>
+<figure class="video-item">
+<video class="video-player" controls="" playsinline="" poster="assets/v2/s2-long-tripod-poster.jpg" preload="none">
+<source src="assets/v2/s2-long-tripod.mp4?v=rings3" type="video/mp4"/>
+            Your browser does not support HTML5 video.
+          </video>
+<figcaption class="video-label">
+<strong>Tripod</strong>
+</figcaption>
+</figure>
+</div>
+
+
+</section>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-heading">
+      <h2 class="section-heading" id="abstract-heading">Abstract</h2>
+      <p class="body-copy">Text- and goal-conditioned human-object interaction (HOI) provides an intuitive interface for specifying high-level intents in physics-based character animation. Mapping such intents to physically plausible, contact-rich behaviors naturally calls for a generative planner and a physics-based controller, yet existing planner-controller systems either execute plans open-loop or close the loop while keeping the planner fixed, so execution feedback never reshapes what is planned. We present InfCoiL, a closed-loop framework for physics-based HOI from coordinated planner-controller learning. InfCoiL couples a morphology-aware flow-matching planner with a unified multi-morphology controller through a shared morphology interface in an autoregressive plan-and-execute loop, and alternately fine-tunes both components with reinforcement learning from the same physical rollouts. To optimize the flow-matching planner online, we introduce Semantic Flow Policy Optimization (SFPO), which stochasticizes selected denoising transitions with channel-wise semantic covariance over heterogeneous HOI features and assigns group-relative, sequence-level rewards from complete closed-loop executions. On held-out OMOMO sequences, InfCoiL outperforms open-loop hierarchical baselines in goal-reaching task success and physical tracking accuracy.</p>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-heading">
+      <h2 class="section-heading" id="method-heading">Methodology</h2>
+      <figure class="framework-figure">
+        <a href="assets/framework.png" target="_blank" rel="noopener" class="figure-link">
+          <img src="assets/framework.png" alt="Overview of InfCoiL." width="7211" height="3693" loading="lazy" />
+        </a>
+        <figcaption class="figure-caption"><strong>Figure 1.</strong> Overview of InfCoiL. (a) Closed-loop framework: the flow-matching planner generates an <i>N</i><sub>f</sub>-frame reference window, the controller executes its first <i>N</i><sub>r</sub> frames in Isaac Gym, and the realized human, object, and contact states are fed back for receding-horizon replanning. (b) Coordinated learning: controller (PPO) and planner (SFPO) training alternate to narrow the gap between planner-generated references and what the controller can execute. (c) SFPO: for each task condition, a group of plans is sampled with semantic noise injected during denoising and executed in closed loop. Their sequence rewards are normalized within the group into relative advantages that update the planner. (d) Reward design: the controller is trained on stepwise transition and task rewards, and each plan is scored by the time-averaged sequence reward. The interaction term is used only in open-loop controller training.</figcaption>
+      </figure>
+    </section>
+
+ <section aria-labelledby="results-heading" class="section" id="results">
+<h2 class="section-heading" id="results-heading">Results and Analysis</h2>
+<p class="body-copy">We compare InfCoiL with two open-loop baselines and four internal variants.</p>
+<p class="figure-caption" id="results-caption"><strong>Table 1.</strong> Task-oriented evaluation on the re-split OMOMO test set. Each sequence is evaluated three times and metrics are averaged. C and P denote controller (PPO) and planner (SFPO) fine-tuning phases: InfCoiL (C→P) uses 10k controller iterations followed by 500 planner iterations, and InfCoiL (C→P→C) adds 4k further controller iterations.</p>
+
+<div aria-labelledby="results-heading" class="table-scroll" role="region" tabindex="0">
+<table class="results-table" aria-describedby="results-caption">
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th class="num" scope="col">SR@0.3↑</th>
+<th class="num" scope="col"><i>E</i><sub>h</sub>↓</th>
+<th class="num" scope="col"><i>E</i><sub>o</sub>↓</th>
+<th class="num" scope="col">Pelvis Goal↓</th>
+<th class="num" scope="col">Object Goal↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">InterMimic student (open-loop)</th>
+<td class="num">24.62</td>
+<td class="num">9.23</td>
+<td class="num">16.89</td>
+<td class="num">90.39</td>
+<td class="num">111.89</td>
+</tr>
+<tr>
+<th scope="row">SimGenHOI* (open-loop + SFT)</th>
+<td class="num">52.14</td>
+<td class="num">9.69</td>
+<td class="num">18.00</td>
+<td class="num">50.12</td>
+<td class="num">68.15</td>
+</tr>
+<tr class="row-group-start">
+<th scope="row">InfCoiL open-loop</th>
+<td class="num">49.23</td>
+<td class="num">9.40</td>
+<td class="num">18.08</td>
+<td class="num">57.15</td>
+<td class="num">75.51</td>
+</tr>
+<tr>
+<th scope="row">InfCoiL w/o FT P &amp; C</th>
+<td class="num">56.09</td>
+<td class="num"><strong>7.25</strong></td>
+<td class="num">16.10</td>
+<td class="num">46.89</td>
+<td class="num">69.83</td>
+</tr>
+<tr>
+<th scope="row">InfCoiL w/o FT C</th>
+<td class="num">56.98</td>
+<td class="num">7.75</td>
+<td class="num">16.36</td>
+<td class="num">47.02</td>
+<td class="num">70.60</td>
+</tr>
+<tr>
+<th scope="row">InfCoiL w/o FT P</th>
+<td class="num">73.37</td>
+<td class="num">8.44</td>
+<td class="num">14.67</td>
+<td class="num">35.72</td>
+<td class="num">49.45</td>
+</tr>
+<tr class="row-group-start">
+<th scope="row">InfCoiL (C→P)</th>
+<td class="num">77.24</td>
+<td class="num">8.90</td>
+<td class="num">14.76</td>
+<td class="num">32.90</td>
+<td class="num">45.37</td>
+</tr>
+<tr class="row-ours">
+<th scope="row">InfCoiL (C→P→C)</th>
+<td class="num"><strong>81.19</strong></td>
+<td class="num">8.87</td>
+<td class="num"><strong>14.21</strong></td>
+<td class="num"><strong>31.31</strong></td>
+<td class="num"><strong>41.51</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+    <section class="section" id="citation" aria-labelledby="citation-heading">
+      <div class="citation-header">
+        <h2 class="section-heading" id="citation-heading">BibTeX</h2>
+        <div class="citation-controls">
+          <span class="copy-status" id="bibtex-copy-status" role="status" aria-live="polite"></span>
+          <button
+            type="button"
+            class="plain-btn"
+            id="copy-bibtex-btn"
+            aria-label="Copy BibTeX citation to clipboard"
+          >
+            <span id="copy-bibtex-label">Copy</span>
+          </button>
+        </div>
+      </div>
+      <pre class="bibtex-pre" id="bibtex-code" tabindex="0"><code>@inproceedings{zou2026infcoil,
+  title     = {{InfCoiL}: Coordinated Planner-Controller Learning for Closed-Loop Physics-Based Human-Object Interaction},
+  author    = {Zou, Yude and Yao, Yifei and Hao, Yiwei and Wang, Hanqing and Gao, Xing},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}</code></pre>
+    </section>
+  </main>
+
+  <script src="app.js?v=paper-946bb8b"></script>
+</body>
+</html>
