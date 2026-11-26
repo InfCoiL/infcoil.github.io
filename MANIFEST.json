@@ -1,0 +1,19 @@
+{
+  "source_path": "/cpfs/user/yaoyifei/codespace/InfCoiL-org-site",
+  "common": "/cpfs/user/yaoyifei/codespace/InfCoiL-org-site/.git",
+  "bundle_sha256": "313b7486cab3cf8c56aab1092e1a716781b7dbc837a6e23b8d9669862ad2ae96",
+  "bundle_bytes": 86353954,
+  "parts": [
+    {
+      "name": "repository.bundle.part0000",
+      "bytes": 83886080,
+      "sha256": "f1b6bbbce1429ada98fca1ac55cbe23b0414bcf3a11da22b601c56f965062798"
+    },
+    {
+      "name": "repository.bundle.part0001",
+      "bytes": 2467874,
+      "sha256": "1d80ad6e3e4f28da4ae624d8ab373eb4568f0b13b544948740758b90ba3c46dc"
+    }
+  ],
+  "note": "Includes all refs and reflog-reachable history. Git LFS payloads and worktree modifications are separate."
+}
